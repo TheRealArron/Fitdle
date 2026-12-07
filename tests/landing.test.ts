@@ -186,7 +186,7 @@ test('the documented test count is the real one', () => {
   }
   assert.ok(actual > 0, 'found no tests to count');
 
-  for (const doc of ['README.md', 'DECISIONS.md', 'SECURITY.md']) {
+  for (const doc of ['README.md', 'docs/engineering.md', 'DECISIONS.md', 'SECURITY.md']) {
     const text = fs.readFileSync(new URL(`../${doc}`, import.meta.url), 'utf8');
     for (const m of text.matchAll(/(\d+)\s+(?:unit\s+)?tests?\b/g)) {
       assert.equal(
